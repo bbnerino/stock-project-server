@@ -5,7 +5,9 @@ from stock.sub_agents.stock_analyzer.agent import stock_analyzer_agent
 from stock.sub_agents.sector_analyzer.agent import sector_analyzer_agent
 from stock.sub_agents.supply_demand_analyzer.agent import supply_demand_analyzer_agent
 from stock.sub_agents.volume_analyzer.agent import volume_analyzer_agent
-from stock.utils.tools.kiwoom_auth_tools import kiwoom_get_access_token_tool
+
+# from stock.utils.tools.kiwoom_auth_tools import kiwoom_get_access_token_tool  # 주석 처리
+from stock.utils.tools.token_storage_tools import TOKEN_STORAGE_TOOLS
 
 
 def create_stock_agent():
@@ -20,9 +22,7 @@ def create_stock_agent():
             supply_demand_analyzer_agent,
             volume_analyzer_agent,
         ],
-        tools=[
-            kiwoom_get_access_token_tool,  # 🔑 키움 API 토큰 발급 (마스터에서 먼저 실행)
-        ],
+        tools=TOKEN_STORAGE_TOOLS,  # 🔑 토큰 저장소 도구들 사용
     )
 
 

@@ -1,7 +1,7 @@
 from typing import List, Optional, Any
 from dotenv import load_dotenv
 from google.adk.runners import Runner
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Header
 from fastapi.middleware.cors import CORSMiddleware
 from google.adk.sessions.database_session_service import DatabaseSessionService
 from pydantic import BaseModel
@@ -14,6 +14,7 @@ import urllib.parse
 from datetime import datetime
 
 from stock.agent import root_agent
+from stock.utils.tools import token_storage
 
 
 # 환경변수 로드
@@ -83,7 +84,10 @@ class SessionEventsResponse(BaseModel):
 
 
 @app.post("/api/v1/adk/chat", response_model=ChatResponse)
-async def chat(request: ChatRequest):
+async def chat(
+    request: ChatRequest,
+    kiwoom_token: Optional[str] = Header(None, alias="KIWOOM_TOKEN"),
+):
     try:
         # 세션 관리
         if request.session_id:
@@ -113,6 +117,11 @@ async def chat(request: ChatRequest):
             )
 
         runner.agent.instruction = request.instruction
+        if kiwoom_token:
+            print(f"Setting token: {kiwoom_token}")
+            token_storage.set_token(kiwoom_token)
+        else:
+            print("No token provided, using default")
 
         # 종목 코드가 있으면 메시지에 추가
         message_text = request.message

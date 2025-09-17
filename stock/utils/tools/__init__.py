@@ -12,6 +12,7 @@ from .kiwoom_theme_tools import KIWOOM_THEME_TOOLS
 from .kiwoom_ranking_tools import KIWOOM_RANKING_TOOLS
 from .kiwoom_supply_demand_tools import KIWOOM_SUPPLY_DEMAND_TOOLS
 from .kiwoom_order_tools import KIWOOM_ORDER_TOOLS
+from .token_storage_tools import TOKEN_STORAGE_TOOLS
 
 # 모든 키움증권 도구들 통합 (레거시 호환성용)
 ALL_KIWOOM_TOOLS = (
@@ -25,4 +26,5 @@ ALL_KIWOOM_TOOLS = (
     + KIWOOM_RANKING_TOOLS
     + KIWOOM_SUPPLY_DEMAND_TOOLS
     + KIWOOM_ORDER_TOOLS
+    + TOKEN_STORAGE_TOOLS
 )
