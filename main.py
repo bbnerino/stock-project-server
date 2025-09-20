@@ -424,10 +424,7 @@ async def chat_stream(
                     # partial: true인 이벤트의 텍스트 누적
                     event_dict = event.model_dump(exclude_none=True, by_alias=True)
                     if event_dict.get("partial") == True and event_dict.get("content"):
-                        content = event_dict.get("content", "")
-                        # content가 문자열인 경우만 누적
-                        if isinstance(content, str):
-                            accumulated_text += content
+                        accumulated_text += event_dict.get("content", "")
 
                         # 누적된 텍스트를 별도로 전송
                         text_response = {

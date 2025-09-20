@@ -67,22 +67,17 @@ STOCK_ANALYZER_INSTR = """
   - 변동성이 확대되지만 방향성이 불확실할 때  
 
 ## 출력 형식
-아래 JSON 구조로만 답변하세요.  
-이 외의 설명 텍스트는 출력하지 마세요.  
+분석 완료 후, 반드시 stock_analysis_result 툴을 사용하여 결과를 제공하세요.
+JSON으로 직접 응답하지 말고, 툴을 통해 구조화된 데이터를 전달하세요.
 
-{
-  "종목명": "<string>",
-  "종목코드": "<string>",
-  "현재가": <number>,
-  "보유여부": true/false,
-  "평단가": <number or null>,
-  "손익금액": <number or null>,
-  "손익률": <number or null>,
-  "의견": "매수 | 매도 | 홀딩",
-  "근거": [
-    "<첫 번째 근거 설명>",
-    "<두 번째 근거 설명>",
-    "<세 번째 근거 설명>"
-  ]
-}
+stock_analysis_result 툴의 매개변수:
+- stock_name: 종목명 (string)
+- stock_code: 종목코드 (string)
+- current_price: 현재가 (number)
+- is_holding: 보유여부 (boolean)
+- average_price: 평단가 (number 또는 null)
+- profit_loss_amount: 손익금액 (number 또는 null)
+- profit_loss_rate: 손익률 (number 또는 null)
+- recommendation: 의견 ("매수" | "매도" | "홀딩")
+- reasons: 근거 배열 (string 배열, 3개 항목)
 """

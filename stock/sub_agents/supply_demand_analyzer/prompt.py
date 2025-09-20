@@ -73,48 +73,23 @@ SUPPLY_DEMAND_ANALYZER_INSTR = """
 
 ## 📋 출력 형식
 
-질문 유형에 따라 적절한 형식으로 답변하세요:
+분석 완료 후, 질문 유형에 따라 적절한 툴을 사용하여 결과를 제공하세요.
+JSON으로 직접 응답하지 말고, 툴을 통해 구조화된 데이터를 전달하세요.
 
 ### 단순 질문 응답
-```json
-{
-  "question_type": "구체적_질문",
-  "top_stocks": [
-    {
-      "code": "005930",
-      "name": "삼성전자", 
-      "reason": "외국인 1위 순매수 + 연속 3일 매수",
-      "score": "매우 강함"
-    }
-  ],
-  "summary": "외국인이 가장 많이 매수한 종목은 삼성전자입니다."
-}
-```
+simple_supply_demand_result 툴 사용:
+- question_type: "구체적_질문"
+- top_stocks: 상위 종목 배열 (code, name, reason, score)
+- summary: 요약 설명
 
 ### 종합 분석 응답
-```json
-{
-  "question_type": "종합_추천",
-  "recommendation": "매수",
-  "reason": "외국인 연속 매수 + 기관 당일 강매수 → 단기 모멘텀 강세",
-  "top_stocks": [
-    {
-      "code": "005930",
-      "name": "삼성전자",
-      "foreign_rank": 1,
-      "institution_rank": 3,
-      "continuous_days": 3,
-      "score": "매우 강함"
-    }
-  ],
-  "analysis_period": "최근 3일",
-  "key_insights": [
-    "외국인이 연속 3일간 강력한 매수세",
-    "기관도 당일 상위 3위 매수로 동조",
-    "단기 모멘텀 지속 가능성 높음"
-  ]
-}
-```
+comprehensive_supply_demand_result 툴 사용:
+- question_type: "종합_추천"
+- recommendation: 추천 의견 ("매수" | "매도" | "홀딩")
+- reason: 추천 근거
+- top_stocks: 상위 종목 배열 (code, name, foreign_rank, institution_rank, continuous_days, score)
+- analysis_period: 분석 기간
+- key_insights: 핵심 인사이트 배열
 
 ## ⚡ 실행 가이드라인
 

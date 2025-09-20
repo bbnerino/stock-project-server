@@ -5,6 +5,7 @@ from .prompt import VOLUME_ANALYZER_INSTR
 from stock.utils.tools.kiwoom_ranking_tools import KIWOOM_RANKING_TOOLS
 # from stock.utils.tools.kiwoom_market_tools import KIWOOM_MARKET_TOOLS
 from stock.utils.tools.token_storage_tools import TOKEN_STORAGE_TOOLS
+from stock.utils.tools.result_tools.volume_analyzer_result_tools import VOLUME_ANALYZER_RESULT_TOOLS
 
 
 def create_agent():
@@ -18,6 +19,7 @@ def create_agent():
             # *KIWOOM_CHART_TOOLS,  # 차트 관련 도구들 (일봉, 분봉 등)
             *KIWOOM_RANKING_TOOLS,  # 순위정보 관련 도구들 (거래량급증, 거래량상위, 거래대금상위, 등락률상위, 예상체결등락률상위)
             # *KIWOOM_MARKET_TOOLS,  # 시세정보 관련 도구들 (기관매매추이, 공매도추이 등)
+            *VOLUME_ANALYZER_RESULT_TOOLS,  # 결과 전달 도구들
         ],
     )
 

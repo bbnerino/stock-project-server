@@ -12,6 +12,7 @@ from stock.utils.tools.kiwoom_stock_info_tools import (
 )
 from stock.utils.tools.kiwoom_sector_tools import kiwoom_sector_current_price_tool
 from stock.utils.tools.token_storage_tools import TOKEN_STORAGE_TOOLS
+from stock.utils.tools.result_tools.stock_analyzer_result_tools import STOCK_ANALYZER_RESULT_TOOLS
 
 
 # 보유 주식 분석 클릭시 해당 에이전트 실행
@@ -31,6 +32,7 @@ def create_agent():
             kiwoom_stock_daily_program_trading_trend_tool,  # 종목일별프로그램매매추이요청 (ka90013)
             kiwoom_short_selling_trend_tool,  # 공매도추이요청 (ka10014)
             kiwoom_sector_current_price_tool,  # 업종(섹터)현재가요청 (ka20001)
+            *STOCK_ANALYZER_RESULT_TOOLS,  # 결과 전달 도구들
         ],
     )
 

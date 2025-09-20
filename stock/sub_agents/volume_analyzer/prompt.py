@@ -31,30 +31,13 @@ VOLUME_ANALYZER_INSTR = """
 - 가능한 경우, 리스크·트리거(돌파/이탈 가격 구간)도 코멘트
 
 [출력 형식]
-아래 JSON만 출력한다. JSON 외 임의 텍스트 금지.
-- opinion: 5~10문장 분량의 ‘리포트형’ 장문 요약 (문단 1~2개 가능)
-- data: 표로 렌더링 가능한 구조화 리스트
-- meta: 선택적. 스캔 기준, 시간, 사용한 도구 목록 등
+분석 완료 후, 반드시 volume_analysis_result 툴을 사용하여 결과를 제공하세요.
+JSON으로 직접 응답하지 말고, 툴을 통해 구조화된 데이터를 전달하세요.
 
-{
-  "opinion": "<장문 리포트 요약: 시장/섹터 맥락 → 후보군 선정 논리 → 각 종목의 거래대금/급증 배경 → 리스크/트리거와 전략 제안>",
-  "data": [
-    {
-      "code": "<종목코드>",
-      "name": "<종목명>",
-      "volume": <정수>,
-      "value": <정수>,
-      "change_rate": "<+/-X.X%>",
-      "notes": "<간단 메모: 섹터/이슈/유의사항>"
-    },
-    ...
-  ],
-  "meta": {
-    "scan_time": "<YYYY-MM-DD HH:mm>",
-    "criteria": ["거래대금 TOP", "거래량 급증 200%+", "등락률 상위 5%+"],
-    "tools_used": ["ka10032", "ka10023", "ka10027"]
-  }
-}
+volume_analysis_result 툴의 매개변수:
+- opinion: 5~10문장 분량의 리포트형 장문 요약
+- stock_data: 종목 데이터 배열 (code, name, volume, value, change_rate, notes)
+- meta_info: 메타 정보 (scan_time, criteria 배열, tools_used 배열)
 
 [작성 규칙]
 - opinion “왜 이 종목들이 오늘/단기에 주목할 만한지”를 서술식으로 설명하고, 
