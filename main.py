@@ -29,10 +29,18 @@ class CustomJSONEncoder(json.JSONEncoder):
             return base64.b64encode(obj).decode("utf-8")
         elif isinstance(obj, set):
             return list(obj)  # set을 list로 변환
+        elif isinstance(obj, (int, float, str, bool, type(None))):
+            return obj
+        elif isinstance(obj, (list, tuple)):
+            return list(obj)
+        elif isinstance(obj, dict):
+            return obj
         elif hasattr(obj, "__dict__"):
             # 객체의 경우 딕셔너리로 변환
             return obj.__dict__
-        return super().default(obj)
+        else:
+            # 알 수 없는 타입은 문자열로 변환
+            return str(obj)
 
 
 # 환경변수 로드
@@ -248,7 +256,7 @@ async def get_user_sessions(user_id: str):
 
 
 @app.post("/api/v1/adk/test/stock-analysis")
-async def test_stock_analysis(stock_code: str, user_id: str = "test_user"):
+async def test_stock_analysis(stock_code: str, user_id: str):
     """종목 분석 테스트용 엔드포인트"""
     try:
         # 기존 chat 로직 재사용
@@ -403,40 +411,45 @@ async def chat_stream(
                 # partial 텍스트 누적용
                 accumulated_text = ""
 
-                async for event in runner.run_async(
-                    user_id=request.user_id,
-                    session_id=session.id,
-                    new_message=content,
-                    run_config=run_config,
-                ):
-                    # 이벤트를 SSE 형식으로 직렬화
-                    event_data = {
+                try:
+                    async for event in runner.run_async(
+                        user_id=request.user_id,
+                        session_id=session.id,
+                        new_message=content,
+                        run_config=run_config,
+                    ):
+                        try:
+                            # 이벤트를 SSE 형식으로 직렬화
+                            event_data = {
+                                "session_id": session.id,
+                                "event": event.model_dump(
+                                    exclude_none=True, by_alias=True
+                                ),
+                            }
+
+                            # SSE 형식으로 데이터 전송
+                            sse_data = json.dumps(
+                                event_data, ensure_ascii=False, cls=CustomJSONEncoder
+                            )
+                            yield f"data: {sse_data}\n\n"
+                        except Exception as event_error:
+                            print(f"Event processing error: {event_error}")
+                            print(f"Event type: {type(event)}")
+                            print(f"Event content: {str(event)[:500]}...")
+                            # 에러가 발생한 이벤트는 건너뛰고 계속 진행
+                            continue
+
+                except Exception as e:
+                    print(f"Stream error: {e}")
+                    print(f"Error type: {type(e)}")
+                    # 모든 종류의 에러를 처리
+                    error_data = {
                         "session_id": session.id,
-                        "event": event.model_dump(exclude_none=True, by_alias=True),
+                        "type": "error",
+                        "error": f"스트림 처리 오류: {str(e)}",
+                        "timestamp": datetime.now().isoformat(),
                     }
-
-                    # SSE 형식으로 데이터 전송
-                    sse_data = json.dumps(
-                        event_data, ensure_ascii=False, cls=CustomJSONEncoder
-                    )
-                    yield f"data: {sse_data}\n\n"
-
-                    # partial: true인 이벤트의 텍스트 누적
-                    event_dict = event.model_dump(exclude_none=True, by_alias=True)
-                    if event_dict.get("partial") == True and event_dict.get("content"):
-                        accumulated_text += event_dict.get("content", "")
-
-                        # 누적된 텍스트를 별도로 전송
-                        text_response = {
-                            "session_id": session.id,
-                            "type": "accumulated_text",
-                            "content": accumulated_text,
-                            "timestamp": datetime.now().isoformat(),
-                        }
-                        text_data = json.dumps(
-                            text_response, ensure_ascii=False, cls=CustomJSONEncoder
-                        )
-                        yield f"data: {text_data}\n\n"
+                    yield f"data: {json.dumps(error_data, ensure_ascii=False, cls=CustomJSONEncoder)}\n\n"
 
                 # 스트림 완료 신호
                 completion_data = {

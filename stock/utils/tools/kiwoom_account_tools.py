@@ -17,8 +17,8 @@ BASE_URL = "https://mockapi.kiwoom.com" if KIWOOM_IS_MOCK else "https://api.kiwo
 
 def get_account_evaluation(
     token: str,
-    qry_tp: str = "0",
-    dmst_stex_tp: str = "KRX",
+    qry_tp: str,
+    dmst_stex_tp: str,
     cont_yn: Optional[str] = None,
     next_key: Optional[str] = None,
 ) -> Dict[str, Any]:

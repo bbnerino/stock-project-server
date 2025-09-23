@@ -80,7 +80,7 @@ def get_short_selling_trend(
     stk_cd: str,
     strt_dt: str,
     end_dt: str,
-    tm_tp: str = "1",
+    tm_tp: str,
     cont_yn: Optional[str] = None,
     next_key: Optional[str] = None,
     authorization: Optional[str] = None,

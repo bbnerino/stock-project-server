@@ -21,8 +21,8 @@ BASE_URL = "https://mockapi.kiwoom.com" if KIWOOM_IS_MOCK else "https://api.kiwo
 
 def get_stock_daily_chart(
     stk_cd: str,
+    upd_stkpc_tp: str,
     base_dt: Optional[str] = None,
-    upd_stkpc_tp: str = "1",
     cont_yn: Optional[str] = None,
     next_key: Optional[str] = None,
     authorization: Optional[str] = None,
@@ -97,7 +97,7 @@ def get_stock_daily_chart(
 def get_stock_minute_chart(
     stk_cd: str,
     tic_scope: str,
-    upd_stkpc_tp: str = "1",
+    upd_stkpc_tp: str,
     cont_yn: Optional[str] = None,
     next_key: Optional[str] = None,
     authorization: Optional[str] = None,
